@@ -1,0 +1,21 @@
+# 1. MATIKAN FITUR JELAJAH DIREKTORI (Wajib)
+# Mencegah hacker melihat isi folder /assets atau /components
+Options -Indexes
+
+# 2. BLOKIR EKSEKUSI PHP DI FOLDER ASSETS
+# Jika hacker berhasil mengunggah file PHP (shell/backdoor) berkedok gambar, file tidak akan bisa dieksekusi
+RewriteEngine On
+RewriteRule ^assets/.*\.(php|php5|phtml|sh|cgi)$ - [F,L]
+RewriteRule ^components/.*\.(txt|md|sql)$ - [F,L]
+
+# 3. SEMBUNYIKAN EKSTENSI .php (Opsional tapi direkomendasikan)
+# Mengubah website.com/about.php menjadi website.com/about
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# 4. BLOKIR BOT SPAM & JUDI ONLINE
+# Memblokir permintaan yang mengandung kata kunci umum injeksi judi
+RewriteCond %{QUERY_STRING} (slot|judi|casino|poker|togel|maxwin) [NC]
+RewriteRule ^(.*)$ - [F,L]
+# BLOKIR AKSES LANGSUNG KE FILE JSON
+RewriteRule ^data/.*\.json$ - [F,L]
